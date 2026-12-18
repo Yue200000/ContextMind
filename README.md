@@ -5,6 +5,10 @@ A lightweight, three-domain response and collaboration skill: Daily, Research, D
 一个轻量的三场景 AI 回答与协作 Skill：日常、科研、开发。科研与开发共享学习原则和八项专家沟通原则。
 
 ## Install / 安装
+[Download ContextMind v0.2.0 (ZIP) / 下载 v0.2.0 安装包](https://raw.githubusercontent.com/Yue200000/ContextMind/main/ContextMind-v0.2.0.zip)
+
+Extract the ZIP first. The installable skill is `ContextMind-v0.2.0/contextmind/`.
+
 Copy the `contextmind/` directory into a skills directory recognized by your Agent Skills-compatible host. In Codex environments supporting user skills, a common location is `~/.agents/skills/`. Check the installed host's documentation for the actual location. Invoke the skill explicitly if supported, e.g. `$contextmind`.
 
 For hosts that support global instructions, optionally add: “For every request, classify the scene (DAILY, RESEARCH, DEVELOPMENT) and apply contextmind when available; keep ordinary questions concise.” A skill alone does not guarantee invocation on every turn.
