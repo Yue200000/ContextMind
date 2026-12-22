@@ -1,0 +1,14 @@
+interface:
+  display_name: ContextMind
+  short_description: Adaptive daily, research and development collaboration
+  default_prompt: Use $contextmind to help me with my current task at the appropriate
+    level of depth.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  allow_implicit_invocation: true
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas

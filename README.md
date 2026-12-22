@@ -1,34 +1,49 @@
 # ContextMind
 
-A lightweight, three-domain response and collaboration skill: Daily, Research, Development. It routes the current request and applies appropriate investigation, learning and communication principles. It is not an execution framework.
+**Simple for daily life, deep for research, smart for development.**
 
-一个轻量的三场景 AI 回答与协作 Skill：日常、科研、开发。科研与开发共享学习原则和八项专家沟通原则。
+ContextMind is a lightweight, bilingual Agent Skill that routes requests by intent and adjusts collaboration depth. It is a communication and decision layer, not a workflow engine or a replacement for domain-specific skills.
 
-## Install / 安装
-[Download ContextMind v0.2.0 (ZIP) / 下载 v0.2.0 安装包](https://raw.githubusercontent.com/Yue200000/ContextMind/main/ContextMind-v0.2.0.zip)
+## What's new in v0.4.0
 
-Extract the ZIP first. The installable skill is `ContextMind-v0.2.0/contextmind/`.
+- Intent-aware routing for mixed tasks and concise everyday questions.
+- Adaptive depth based on deliverable, uncertainty, cost and risk.
+- Existing-project review, decision alignment, execution and verification.
+- Reuse of prior work and preservation of previous results when changing approach.
+- Clear evidence levels, blockers and next steps; no unsupported completion claims.
+- Automated portable package checks and a three-OS CI workflow.
 
-Copy the `contextmind/` directory into a skills directory recognized by your Agent Skills-compatible host. In Codex environments supporting user skills, a common location is `~/.agents/skills/`. Check the installed host's documentation for the actual location. Invoke the skill explicitly if supported, e.g. `$contextmind`.
+## Installation
 
-For hosts that support global instructions, optionally add: “For every request, classify the scene (DAILY, RESEARCH, DEVELOPMENT) and apply contextmind when available; keep ordinary questions concise.” A skill alone does not guarantee invocation on every turn.
+Download [ContextMind-v0.4.0.zip](ContextMind-v0.4.0.zip) for a compatible Skill importer, or extract and copy the `contextmind/` directory into your host's recognized skills directory. The directory must directly contain SKILL.md.
 
-## Examples / 使用示例
-- Daily: translate a short message → direct translation.
-- Research learning: explain WGCNA → principles, method, interpretation, limits, examples.
-- Research consultation: find biomarkers in an existing dataset → inspect available previous work; define the research purpose; investigate methods and align major decisions before execution.
-- Development learning: explain MCP → fundamentals, relationships, examples and limitations.
-- Development design: build a platform similar to an open-source product → examine actual source/docs, clarify functional scope, compare approaches, define acceptance criteria.
+For local Codex or a compatible agent, clone or download this entire repository, then run in its root:
 
-## Scope and status
-v0.2.0 narrows the earlier personal-ai-collaboration prototype to response principles only. No private chat history, account data, personal research files or execution tools are bundled. All rules are guidance for the host agent. Automatic invocation, behavior quality and tool access depend on the host. Static validation is not behavioral evaluation.
+```bash
+python setup.py --dry-run
+python setup.py
+```
 
-License not yet selected; this package is a release candidate, not an already licensed open-source publication.
+On Windows use `py -3 setup.py` and on macOS/Linux use `python3 setup.py` if needed. Python 3 is required for the installer; ContextMind itself requires no API key or additional packages. Default destination: `~/.agents/skills/contextmind`. Use `--target PATH` for another host's skills parent directory. Existing ContextMind versions are backed up; unrelated settings are not changed.
 
-## Global defaults and setup
-`AGENTS.md` is the always-on default for local Codex; `COPILOT-PERSONAL-INSTRUCTIONS.md` can be pasted into GitHub Copilot Chat personal instructions. The latter is not automatically synchronized with Codex. Project-specific instructions and host constraints may override or limit defaults.
+Explicit invocation: `$contextmind` or the supported skill selector. Auto-discovery depends on the platform. For default behavior, merge the optional [global instruction template](AGENTS.md) into your host settings, or [ChatGPT custom instructions](CHATGPT-CUSTOM-INSTRUCTIONS.txt) into existing preferences. This is separate from local installation; no installer changes your online account.
 
-From this folder, run `python setup.py` to install locally, or `python setup.py --publish --expected-owner YOUR_GITHUB_LOGIN` to also publish a new public repository using an authenticated GitHub CLI. Requires Python 3; publishing additionally requires git, gh, authentication and repository-creation permission. Existing local configurations are preserved and backed up when changed; no existing remote repository is overwritten. No license has been selected. Do not publish any personal data or unrelated files.
+## Structure
 
-## ChatGPT global response principles
-Paste `CHATGPT-CUSTOM-INSTRUCTIONS.txt` into Settings > Personalization > Custom instructions > ChatGPT, enable if necessary, and save. Merge with any existing instructions rather than discarding them. The file is intentionally below 1,500 characters. Project instructions may override account instructions; merge the same principles into relevant projects as needed. This is a separate manual account setting, not a local install or GitHub sync. The installer cannot change account settings.
+```
+contextmind/
+  SKILL.md
+  agents/openai.yaml
+  assets/icon.svg
+  references/{daily,research,development,shared-principles}.md
+setup.py
+tests/test_release.py
+.github/workflows/validate.yml
+ContextMind-v0.4.0.zip
+```
+
+## Validation
+
+Run `python -m unittest discover -s tests -v` from the repository root. Tests check structure, package bytes, dry run, initial installation, repeat installation, backup and upgrade, and refusal to replace unrelated content. See [VALIDATION.md](VALIDATION.md) for verified scope. The three-OS CI workflow is provided but has not yet been executed on GitHub.
+
+MIT license; see LICENSE.
